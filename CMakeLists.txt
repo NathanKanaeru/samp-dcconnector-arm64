@@ -46,12 +46,16 @@ if(MSVC)
 		"compiler.toolset=v143"
 	)
 endif()
+if(NOT DCC_CONAN_ARCH)
+	set(DCC_CONAN_ARCH x86)
+endif()
+
 function(add_conan_lib pkg_name conan_pkg)
 	conan_check(REQUIRED)
 
 	conan_cmake_run(
 		REQUIRES ${conan_pkg}
-		ARCH x86
+		ARCH ${DCC_CONAN_ARCH}
 		BASIC_SETUP CMAKE_TARGETS
 		BUILD missing
 		SETTINGS ${CONAN_SETTINGS_WINDOWS}
@@ -103,7 +107,7 @@ else()
 	conan_check(REQUIRED)
 	conan_cmake_run(
 		REQUIRES boost/1.79.0
-		ARCH x86
+		ARCH ${DCC_CONAN_ARCH}
 		BASIC_SETUP CMAKE_TARGETS
 		BUILD missing
 		OPTIONS boost:header_only=True boost:zlib=False

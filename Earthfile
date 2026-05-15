@@ -31,10 +31,6 @@ build:
     RUN test -d libs/cmake
 
     RUN cmake -S . -B build -G "Ninja" -DCMAKE_BUILD_TYPE=$BUILD_TYPE \
-        -DCMAKE_C_FLAGS=-m32 \
-        -DCMAKE_CXX_FLAGS=-m32 \
-        -DCMAKE_EXE_LINKER_FLAGS=-m32 \
-        -DCMAKE_SHARED_LINKER_FLAGS=-m32 \
         -DGH_ACBUILD=$GH_ACBUILD \
         -DDCC_VERSION=$DCC_VERSION
     RUN cmake --build build --config $BUILD_TYPE
